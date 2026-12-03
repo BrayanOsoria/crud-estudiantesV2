@@ -1,57 +1,58 @@
-# CRUD de Estudiantes (HTML + CSS + JavaScript puro)
+# CRUD de Estudiantes + Pruebas Automatizadas con Selenium
 
-Proyecto académico para practicar **Git** y **Git Flow**. Es un CRUD completo
-(Crear, Leer, Actualizar, Eliminar) de estudiantes, con persistencia en `localStorage`.
-No necesita servidor, base de datos ni instalar nada.
+Proyecto académico con Login + CRUD completo (Crear, Leer, Actualizar, Eliminar) de estudiantes con persistencia en `localStorage` y suite de pruebas automatizadas en **Node.js + Selenium WebDriver + Mocha + Chai + Mochawesome**.
 
-## Cómo ejecutarlo
+## Credenciales de acceso (Login)
+- **Usuario:** `admin`
+- **Contraseña:** `Admin1234`
 
-1. Descarga o clona el repositorio.
-2. Abre el archivo `index.html` con doble clic (o arrástralo a tu navegador).
-3. ¡Listo! Los datos se guardan en el navegador y permanecen al recargar.
+## Estructura del proyecto
 
-> Para reiniciar los datos: DevTools (F12) → Application → Local Storage → elimina `crud_estudiantes_v1`.
-
-## Funcionalidades
-
-- **Crear** estudiantes con un formulario.
-- **Leer** el listado en una tabla con buscador y contador.
-- **Actualizar** un estudiante existente.
-- **Eliminar** con ventana de confirmación.
-- **Validaciones**: campos obligatorios, formatos y duplicados (matrícula y correo).
-
-## Estructura
-
-```
+```text
 crud-estudiantes/
 ├── index.html
+├── package.json
+├── .gitignore
 ├── README.md
+├── HISTORIAS_DE_USUARIO.md
 ├── css/
 │   └── styles.css
-└── js/
-    ├── storage.js      # localStorage y utilidades compartidas
-    ├── validation.js   # validaciones de campos
-    ├── create.js       # lógica de CREAR
-    ├── read.js         # lógica de LEER / listar
-    ├── update.js       # lógica de ACTUALIZAR
-    └── delete.js       # lógica de ELIMINAR
+├── js/
+│   ├── auth.js         # login, validaciones de acceso y cierre de sesión
+│   ├── storage.js      # localStorage y utilidades compartidas
+│   ├── validation.js   # validaciones de campos del CRUD
+│   ├── create.js       # lógica de CREAR
+│   ├── read.js         # lógica de LEER / listar y buscar
+│   ├── update.js       # lógica de ACTUALIZAR
+│   └── delete.js       # lógica de ELIMINAR
+├── tests/
+│   ├── helpers/
+│   │   ├── driver.js       # ChromeDriver visible + esperas explícitas + servidor fallback
+│   │   └── screenshot.js   # capturas automáticas + adjunto en Mochawesome
+│   ├── 01-login.test.js
+│   ├── 02-create.test.js
+│   ├── 03-read.test.js
+│   ├── 04-update.test.js
+│   └── 05-delete.test.js
+├── screenshots/            # capturas PNG generadas automáticamente
+└── mochawesome-report/     # reporte HTML (reporte-pruebas.html)
 ```
 
-## Flujo de ramas (Git Flow)
+## Cómo ejecutar en Windows
 
-| Etapa | Rama                        | Contenido                         |
-|-------|-----------------------------|-----------------------------------|
-| 0     | `main`                      | Estructura base                   |
-| 1     | `feature/create-record`     | Crear registros (`js/create.js`)  |
-| 2     | `feature/read-list`         | Listar registros (`js/read.js`)   |
-| 3     | `feature/update-record`     | Editar registros (`js/update.js`) |
-| 4     | `feature/delete-record`     | Eliminar con confirmación         |
-| 5     | `hotfix/input-validation`   | Validaciones (`js/validation.js`) |
-
-## Tecnologías
-
-HTML5, CSS3 y JavaScript (ES6+) sin librerías externas.
-
-## Autor
-
-_Brayan Osoria_
+1. Instalar dependencias (si aún no está `node_modules/`):
+   ```powershell
+   npm install
+   ```
+2. Levantar la aplicación web localmente (opcional en otra terminal):
+   ```powershell
+   npm start
+   ```
+3. Ejecutar las 15 pruebas automatizadas en Chrome y generar el reporte + capturas:
+   ```powershell
+   npm test
+   ```
+4. Abrir el reporte HTML generado:
+   ```powershell
+   start .\mochawesome-report\reporte-pruebas.html
+   ```

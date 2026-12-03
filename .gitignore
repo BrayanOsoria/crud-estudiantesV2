@@ -1,0 +1,13 @@
+# Dependencias de Node.js
+node_modules/
+package-lock.json
+
+# Evidencias y archivos temporales de pruebas
+screenshots/
+mochawesome-report/
+se-metadata.json
+
+# Logs y archivos temporales del sistema
+*.log
+.DS_Store
+Thumbs.db

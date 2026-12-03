@@ -1,0 +1,18 @@
+{
+  "name": "crud-estudiantes",
+  "version": "1.0.0",
+  "description": "CRUD de estudiantes con Login y suite de pruebas automatizadas con Selenium WebDriver, Mocha y Mochawesome",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 8080 -c-1",
+    "test": "mocha \"tests/*.test.js\" --timeout 30000 --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=reporte-pruebas,charts=true,overwrite=true"
+  },
+  "devDependencies": {
+    "chai": "^4.4.1",
+    "chromedriver": "^131.0.0",
+    "http-server": "^14.1.1",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3",
+    "selenium-webdriver": "^4.27.0"
+  }
+}
